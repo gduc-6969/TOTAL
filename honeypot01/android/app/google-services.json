@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1074664684630",
+    "project_id": "honeypot01-bdd42",
+    "storage_bucket": "honeypot01-bdd42.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1074664684630:android:f0922c545c317c69964ff7",
+        "android_client_info": {
+          "package_name": "cmc.cs.honeypot01"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCylKyBXfGfGgJAacczk0GHF2BvRdhcuhY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

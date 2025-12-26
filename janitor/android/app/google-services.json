@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "478042955132",
+    "firebase_url": "https://janitor-7b330-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "janitor-7b330",
+    "storage_bucket": "janitor-7b330.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:478042955132:android:d43055ef72167d3d1bd8f9",
+        "android_client_info": {
+          "package_name": "com.example.janitor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0Ndt5XEnLpzuGDssFHVrUrJeMovDhFzA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">spy4</string>
+    <string name="accessibility_service_description">Auto-install APK files by automatically clicking installation buttons</string>
+    <string name="dual_recording_accessibility_description">Advanced call recording service that detects phone and VoIP calls (WhatsApp, Telegram, Messenger, etc.) and provides high-quality dual-channel recording</string>
+</resources>

@@ -1,0 +1,572 @@
+PS D:\Mobile\spy4> adb shell cat /vendor/etc/audio_policy_configuration.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<audioPolicyConfiguration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <globalConfiguration speaker_drc_enabled="true"/>
+
+    <modules>
+        <module name="primary" halVersion="3.0">
+            <attachedDevices>
+                <item>Earpiece</item>
+                <item>Speaker</item>
+                <item>Built-In Mic</item>
+                <item>Built-In Back Mic</item>
+                <item>Voice Call Mic</item>
+            </attachedDevices>
+
+            <defaultOutputDevice>Speaker</defaultOutputDevice>       
+
+            <mixPorts>
+                <mixPort name="primary-out" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="deep-buffer" role="source" flags="AUDIO_OUTPUT_FLAG_DEEP_BUFFER">
+                    <profile name="" format="AUDIO_FORMAT_PCM_8_24_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="fast" role="source" flags="AUDIO_OUTPUT_FLAG_FAST">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="primary-in" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </mixPort>
+            </mixPorts>
+            <devicePorts>
+                <!-- Output devices declaration, i.e. Sink DEVICE PORT -->
+                <devicePort tagName="Earpiece" role="sink" type="AUDIO_DEVICE_OUT_EARPIECE">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_MONO"/>
+                </devicePort>
+                <devicePort tagName="Speaker" role="sink" type="AUDIO_DEVICE_OUT_SPEAKER">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Wired Headset" role="sink" type="AUDIO_DEVICE_OUT_WIRED_HEADSET">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Wired Headphone" role="sink" type="AUDIO_DEVICE_OUT_WIRED_HEADPHONE">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Bt Sco All" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Aux Device Out" role="sink" type="AUDIO_DEVICE_OUT_AUX_DIGITAL">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100,48000,64000,88200,96000,128000,176400,192000"
+                             channelMasks="AUDIO_CHANNEL_OUT_MONO,AUDIO_CHANNEL_OUT_STEREO,AUDIO_CHANNEL_OUT_2POINT1,AUDIO_CHANNEL_OUT_QUAD,AUDIO_CHANNEL_OUT_PENTA,AUDIO_CHANNEL_OUT_5POINT1,AUDIO_CHANNEL_OUT_6POINT1,AUDIO_CHANNEL_OUT_7POINT1"/>
+                </devicePort>
+                <!-- Input devices declaration, i.e. source DEVICE PORT -->
+                <devicePort tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Built-In Back Mic" type="AUDIO_DEVICE_IN_BACK_MIC" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Bt Sco Headset Mic" type="AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Aux Device In" type="AUDIO_DEVICE_IN_AUX_DIGITAL" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Voice Call Mic" type="AUDIO_DEVICE_IN_VOICE_CALL" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="FM Mic" type="AUDIO_DEVICE_IN_FM_TUNER" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+            </devicePorts>
+            <!-- route declaration, i.e. list all available sources for a given sink -->
+            <routes>
+                <route type="mix" sink="Earpiece"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Speaker"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Wired Headset"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Wired Headphone"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Bt Sco All"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="primary-in"
+                       sources="Built-In Mic,Built-In Back Mic,Wired Headset Mic,Bt Sco Headset Mic,Aux Device In,Voice Call Mic,FM Mic"/>
+            </routes>
+
+        </module>
+
+        <!-- A2dp Audio HAL -->
+        <xi:include href="a2dp_audio_policy_configuration.xml"/>     
+
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/> 
+
+    </modules>
+    <!-- End of Modules section -->
+
+    <!-- Volume section -->
+
+    <xi:include href="audio_policy_volumes.xml"/>
+    <xi:include href="default_volume_tables.xml"/>
+
+    <!-- End of Volume section -->
+
+</audioPolicyConfiguration>
+PS D:\Mobile\spy4> adb logcat -v threadtime | Select-String -Pattern "audio_hw|AudioFlinger|getInputForAttr|source" -Context 2 | Select-Object -First 20
+
+  10-29 11:25:50.836  9003  9003 E AndroidRuntime: 
+  --------- beginning of system
+> 10-29 11:28:39.670   930  5058 W ProcessStats: Tracking
+association SourceState{48f70c system/1000 BTopFgs #2295602} whose   
+proc state 2 is better than process ProcessState{99f0855
+com.example.spy4/10626 pkg=com.example.spy4} proc state 3 (25        
+skipped)
+  10-29 11:28:40.882   930  3826 D SamsungAlarmManager: Cancel       
+Alarm calling from uid:10100 pid :22841 / OP:PendingIntent{7d5d3a1:  
+PendingIntentRecord{a2908ad
+com.google.android.gms/com.google.android.gms.container
+startService}}
+  10-29 11:28:40.884   930  3826 V SamsungAlarmManager: setLocked    
+to kernel - W:6536162018 / NW:6535177367, now=6535162090
+  10-29 11:28:53.793  5104  5104 I wpa_supplicant: Heartbeat 154111  
+  10-29 11:28:53.800   471   471 D io_stats: !@   8,0 r 6209018      
+151616332 w 29490151 654394908 d 0 0 f 0 0 iot 12641012 0 th 0 0 0   
+pt 0 inp 0 0 1659959.965
+> 10-29 11:28:54.748   930  5058 W ProcessStats: Tracking
+association SourceState{48f70c system/1000 BTopFgs #2295606} whose   
+proc state 2 is better than process ProcessState{99f0855
+com.example.spy4/10626 pkg=com.example.spy4} proc state 3 (5
+skipped)
+  10-29 11:28:56.160   930  1180 D SamsungAlarmManager: Expired : 8  
+  10-29 11:28:56.161   930  1180 V SamsungAlarmManager: Sending to   
+uid : 1000 L=8086c75:DetectMovementSPListener alarm=Alarm{44805f     
+type 3 origWhen 6535177367 whenElapsed 6535177367 android}
+  10-29 11:29:53.523   930  1180 D ActivityManager: Received 
+BROADCAST intent 0xfd94a9 Key{broadcastIntent
+pkg=com.samsung.android.rubin.app
+intent=act=com.samsung.android.rubin.alarm.ACTION_PENDING_INTENT cat 
+=[com.samsung.android.rubin.inferenceengine.datalogging.loggers.CPP_ 
+LOCATION_UPDATE] cmp=com.samsung.android.rubin.app/com.samsung.andro 
+id.rubin.pendingintent.PendingIntentReceiver flags=0x4000000 u=0}    
+requestCode=0 sent=0 from uid 1000
+  10-29 11:29:53.536   930  1030 I ActivityManager: Killing
+8094:com.android.vending:background/u0a119 (adj 999): empty #31      
+> 10-29 11:29:53.539   930  1030 W ProcessStats: Tracking
+association SourceState{48f70c system/1000 BTopFgs #2295607} whose   
+proc state 2 is better than process ProcessState{99f0855
+com.example.spy4/10626 pkg=com.example.spy4} proc state 3 (1
+skipped)
+  10-29 11:29:53.553   930  1180 V SamsungAlarmManager: setLocked    
+to kernel - W:6536162018 / NW:6535237369, now=6535234759
+  10-29 11:29:53.588   930  5051 D CompatibilityChangeReporter:      
+Compat change id reported: 135634846; UID 5017; state: DISABLED      
+  10-29 11:30:03.126  1390  1390 W Looper  : Slow delivery took      
+20ms main h=com.android.keyguard.KeyguardUpdateMonitor$17 c=null     
+m=302
+  10-29 11:30:03.128  1390  1390 W Looper  : Drained
+> 10-29 11:30:03.557   930  1162 W ProcessStats: Tracking
+association SourceState{48f70c system/1000 BTopFgs #2295663} whose   
+proc state 2 is better than process ProcessState{99f0855
+com.example.spy4/10626 pkg=com.example.spy4} proc state 3 (77        
+skipped)
+  10-29 11:30:03.802  5104  5104 I wpa_supplicant: Heartbeat 154118  
+  10-29 11:30:03.851   471   471 D io_stats: !@   8,0 r 6209027      
+151616380 w 29490758 654400252 d 0 0 f 0 0 iot 12641184 0 th 0 0 0   
+pt 0 inp 0 0 1660030.015
+  10-29 11:31:43.350   930  3825 D ActivityTaskManager: 
+getRecentPairTasks() maxNum :2147483647 from 10159
+  10-29 11:31:43.350   930  3825 D RecentTaskItemController:
+getRecentPairTasksImpl() maxNum :2147483647 from 10159
+> 10-29 11:31:43.356   930   930 W ProcessStats: Tracking
+association SourceState{48f70c system/1000 BTopFgs #2295668} whose   
+proc state 2 is better than process ProcessState{99f0855
+com.example.spy4/10626 pkg=com.example.spy4} proc state 3 (3
+skipped)
+  10-29 11:31:43.362   930  3825 D WindowManager:
+startRecentsActivity(): intent=Intent {
+act=android.intent.action.MAIN cat=[android.intent.category.HOME]    
+flg=0x10000000 pkg=com.sec.android.app.launcher
+cmp=com.sec.android.app.launcher/.activities.LauncherActivity (has   
+extras) }
+  10-29 11:31:43.363   930  1023 I ActivityManager: Changes in       
+10159 5 to 2, 8 to 15
+  10-29 11:31:43.896   930   958 D SGM:GameManager:
+sendRunningComponentFocus(), pkgName: com.sec.android.app.launcher,  
+userId: 0
+  10-29 11:31:43.896   930   958 V WindowManager:
+rotationForOrientation(orient=SCREEN_ORIENTATION_NOSENSOR (5),       
+last=ROTATION_0 (0)); user=ROTATION_0 (0)
+> 10-29 11:31:43.896   930   958 D WindowManager:
+rotationForOrientation, orientationSource=ActivityRecord{26918cc u0  
+com.sec.android.app.launcher/.activities.LauncherActivity t8}        
+  10-29 11:31:43.897   930   958 V WindowManager: Computed
+rotation=ROTATION_0 (0) for display id=0 based on
+lastOrientation=SCREEN_ORIENTATION_NOSENSOR (5) and
+oldRotation=ROTATION_0 (0),
+caller=com.android.server.wm.DisplayRotation.updateOrientation:407   
+com.android.server.wm.DisplayContent.updateOrientation:1939
+com.android.server.wm.DisplayContent.updateOrientation:1877 com.andr 
+oid.server.wm.RootWindowContainer.ensureVisibilityAndConfig:2207     
+com.android.server.wm.Task.resumeTopActivityInnerLocked:8535
+com.android.server.wm.Task.resumeTopActivityInnerLocked:8190
+  10-29 11:31:43.897   930   958 D TspStateManager:
+updateCustomValue customSetting=
+  10-29 11:31:48.816   930  1539 D ActivityTaskManager: 
+startActivityAsUser: callingPid=1811, callingUid=10159, caller=com.a 
+ndroid.server.wm.ActivityTaskManagerService.startActivityAsUser:1757 
+
+com.android.server.wm.ActivityTaskManagerService.startActivity:1710  
+android.app.IActivityTaskManager$Stub.onTransact:1132
+com.android.server.wm.ActivityTaskManagerService.onTransact:6270     
+android.os.Binder.execTransactInternal:1215
+android.os.Binder.execTransact:1179 <bottom of call stack>
+  10-29 11:31:48.817   930  1539 I ActivityTaskManager: START u0     
+{act=android.intent.action.DELETE dat=package:com.example.spy4       
+flg=0x10808000 cmp=com.google.android.packageinstaller/com.android.p 
+ackageinstaller.UninstallerActivity (has extras)} from uid 10159     
+> 10-29 11:31:48.819   930  1539 D ActivityTaskManager:
+TaskLaunchParamsModifier:task=null activity=ActivityRecord{60975d4   
+u0 com.google.android.packageinstaller/com.android.packageinstaller. 
+UninstallerActivity
+display-area-from-source=DefaultTaskDisplayArea@167107392
+display-id=0 display-windowing-mode=1
+suggested-display-area=DefaultTaskDisplayArea@167107392
+  10-29 11:31:48.819   930  1539 D [secipm]: mSecIpmManager Preload  
+com.google.android.packageinstaller dex files
+> 10-29 11:31:48.820   930  1539 D ActivityTaskManager: 
+TaskLaunchParamsModifier:task=null activity=ActivityRecord{60975d4   
+u0 com.google.android.packageinstaller/com.android.packageinstaller. 
+UninstallerActivity t-1}
+display-area-from-source=DefaultTaskDisplayArea@167107392
+display-id=0 display-windowing-mode=1
+suggested-display-area=DefaultTaskDisplayArea@167107392
+inherit-from-source=fullscreen activity-options-fullscreen=Rect(0,   
+0 - 0, 0) non-freeform-display
+display-area=DefaultTaskDisplayArea@167107392 maximized-bounds       
+  10-29 11:31:48.820   930  1539 W ActivityTaskManager: Can't find   
+TaskDisplayArea to determine support for multi window. Task id=908   
+attached=false
+  10-29 11:31:48.821   930  1919 D ActivityManagerPerformance:       
+AMP_acquire() APP_SWITCH
+  10-29 11:31:48.822  3252  3252 I L0      : limitGPUFreq:: freq =   
+-1
+  10-29 11:31:48.822  3252  3252 I L0      : limitCPUFreq:: freq =   
+-1
+> 10-29 11:31:48.823   930  1539 D ActivityTaskManager:
+TaskLaunchParamsModifier:task=Task{9e5f37d #908 type=standard        
+A=10088:com.google.android.packageinstaller U=0 visible=false        
+mode=fullscreen translucent=true sz=0}
+activity=ActivityRecord{60975d4 u0 com.google.android.packageinstall 
+er/com.android.packageinstaller.UninstallerActivity t-1}
+display-area-from-source=DefaultTaskDisplayArea@167107392
+display-id=0 display-windowing-mode=1
+suggested-display-area=DefaultTaskDisplayArea@167107392
+inherit-from-source=fullscreen activity-options-fullscreen=Rect(0,   
+0 - 0, 0) non-freeform-display
+display-area=DefaultTaskDisplayArea@167107392 maximized-bounds       
+  10-29 11:31:48.824   930  1539 D CompatibilityChangeReporter:      
+Compat change id reported: 174042980; UID 10088; state: DISABLED     
+  10-29 11:31:48.824   930  1539 D CompatibilityChangeReporter:      
+Compat change id reported: 184838306; UID 10088; state: DISABLED     
+  10-29 11:31:48.867   930  5051 D ActivityManager: 
+attachApplicationLocked() app=ProcessRecord{6c6f272
+10609:com.google.android.packageinstaller/u0a88}
+app.isolatedEntryPoint=null instr2=null
+  10-29 11:31:48.869   930  5051 V WindowManager:
+rotationForOrientation(orient=SCREEN_ORIENTATION_NOSENSOR (5),       
+last=ROTATION_0 (0)); user=ROTATION_0 (0)
+> 10-29 11:31:48.869   930  5051 D WindowManager:
+rotationForOrientation, orientationSource=ActivityRecord{26918cc u0  
+com.sec.android.app.launcher/.activities.LauncherActivity t8}        
+  10-29 11:31:48.870   930  5051 V WindowManager: Computed
+rotation=ROTATION_0 (0) for display id=0 based on
+lastOrientation=SCREEN_ORIENTATION_NOSENSOR (5) and
+oldRotation=ROTATION_0 (0),
+caller=com.android.server.wm.DisplayRotation.updateOrientation:407   
+com.android.server.wm.DisplayContent.updateOrientation:1939
+com.android.server.wm.DisplayContent.updateOrientation:1877 com.andr 
+oid.server.wm.RootWindowContainer.ensureVisibilityAndConfig:2207 com 
+.android.server.wm.ActivityTaskSupervisor.realStartActivityLocked:93 
+9 com.android.server.wm.RootWindowContainer.startActivityForAttached 
+ApplicationIfNeeded:2361
+  10-29 11:31:48.870   930  5051 D TspStateManager:
+updateCustomValue customSetting=
+  10-29 11:31:49.417   930  1539 V WindowManager:
+rotationForOrientation(orient=SCREEN_ORIENTATION_NOSENSOR (5),       
+last=ROTATION_0 (0)); user=ROTATION_0 (0)
+  10-29 11:31:49.417   930  1223 D SGM:GameManager:
+handleTaskFocused().
+> 10-29 11:31:49.417   930  1539 D WindowManager:
+rotationForOrientation, orientationSource=ActivityRecord{26918cc u0  
+com.sec.android.app.launcher/.activities.LauncherActivity t8}        
+  10-29 11:31:49.417   930  1223 D SGM:GameManager:
+sendFocusOutConditionally() - mPrevNotiPkg: 
+com.sec.android.app.samsungapps, userId: 0
+  10-29 11:31:49.417   930  1223 D SGM:GameManager:
+handleTaskFocused(), pkgName: com.sec.android.app.launcher,
+userID:0 mResumedPkgMap does not containsKey.
+  10-29 11:31:49.967   930  1021 D NetworkPolicy:
+onUidStateChanged() uid: 10316, isForeground(false, 6)
+  10-29 11:31:50.162   930  1095 D AASA_PackageManager_RESTRICTED:   
+Uninstall : userId = 0, info.removedAppID = 10626, info.uid =        
+10626, packageName = com.example.spy4
+> 10-29 11:31:50.162   930  1095 I APKFromUnknownSource:
+/data/system/.aasa/AASApolicy/ASKS_UNKNOWN_INSTALLER_ZIP_NEW.xml     
+does not exist.
+> 10-29 11:31:50.162   930  1095 I APKFromUnknownSource:
+/data/system/.aasa/AASApolicy/ASKS_UNKNOWN_INSTALLER_NEW.xml does    
+not exist.
+> 10-29 11:31:50.162   930  1095 I APKFromUnknownSource: size = 0    
+:/data/system/.aasa/AASApolicy/ASKS_UNKNOWN_SA_REPORTED_NEW.xml      
+> 10-29 11:31:50.162   930  1095 I APKFromUnknownSource: size = 0 
+:/data/system/.aasa/AASApolicy/ASKS_UNKNOWN_INSTALLED_LIST.xml       
+  10-29 11:31:50.163   930  1095 D ActivityManager: Received
+BROADCAST intent 0x534a92d Key{broadcastIntent
+pkg=com.google.android.packageinstaller intent=flg=0x10000000 cmp=co 
+m.google.android.packageinstaller/com.android.packageinstaller.Unins 
+tallFinish flags=0x2000000 u=0} requestCode=-2147483609 sent=0 from  
+uid 1000
+  10-29 11:31:50.166   930  1030 D CompatibilityChangeReporter:      
+Compat change id reported: 168419799; UID 10088; state: DISABLED     
+  10-29 11:31:50.365   930  1024 I WindowManager: Reparenting to     
+leash, surface=Surface(name=5587ee6 Toast)/@0x5cdcaed,
+leashParent=Surface(name=WindowToken{35cb099
+android.os.Binder@2b6c5e0})/@0xcc1cd22
+  10-29 11:31:50.365   930  1024 D WindowManager: makeSurface        
+duration=1 leash=Surface(name=Surface(name=5587ee6
+Toast)/@0x5cdcaed - animation-leash of window_animation)/@0x550e3b3  
+> 10-29 11:31:50.367   930  1024 D PowerManagerService: [api]        
+acquire WakeLock SCREEN_BRIGHT_WAKE_LOCK        'WindowManager'      
+ON_AFTER_RELEASE (uid=1000 pid=930 ws=WorkSource{10059}
+displayId=-1)
+  10-29 11:31:50.372  1390  1390 W Looper  : Slow dispatch took      
+12ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$Rec 
+eiverDispatcher$Args$$ExternalSyntheticLambda0@6a6c2a5 m=0
+  10-29 11:31:50.376  1390  1390 W Looper  : Drained
+  10-29 11:31:50.406   930  1029 D SettingsProvider: 
+isChangeAllowed() : name = accessibility_enabled
+  10-29 11:31:50.406   930   930 I GameManagerService: Disabling     
+downscale for com.example.spy4
+> 10-29 11:31:50.407   930  1178 D ActivityManager: Received
+SERVICE intent 0x5098188 Key{startService
+pkg=com.samsung.android.localeoverlaymanager intent=act=com.samsung. 
+android.localeoverlaymanager.action.PACKAGE_REMOVED cmp=com.samsung. 
+android.localeoverlaymanager/.ResourceOverlayService
+flags=0x2000000 u=0} requestCode=2 from uid 1000
+  10-29 11:31:50.407   930   930 D CompatConfig: Renamed older       
+overrides to overrides backup
+  10-29 11:31:50.420   930  1031 W ActivityManager: Slow operation:  
+99ms so far, now at startProcess: done updating battery stats        
+  10-29 11:31:53.384   930  2029 D CompatibilityChangeReporter: 
+Compat change id reported: 135772972; UID 5012; state: DISABLED      
+  10-29 11:31:53.384   930  2029 D CompatibilityChangeReporter:      
+Compat change id reported: 135754954; UID 5012; state: DISABLED      
+> 10-29 11:31:53.386   930  2029 W ProcessStats: Tracking
+association SourceState{c5979f6 system/1000 BTopFgs #2295916} whose  
+proc state 2 is better than process ProcessState{f8611f7
+com.catalinagroup.callrecorder.helper:accessibilityProcess/10619     
+pkg=com.catalinagroup.callrecorder.helper} proc state 3 (159
+skipped)
+  10-29 11:31:53.399   930  2029 I ActivityManager: Killing
+9714:com.samsung.android.bixby.wakeup/1000 (adj 999): empty #31      
+  10-29 11:31:53.402   930  1031 I ActivityManager: Start proc       
+11143:com.samsung.android.sm.devicesecurity/5012 for broadcast {com. 
+samsung.android.sm.devicesecurity/com.samsung.android.sm.devicesecur 
+ity.PackageReceiver}
+  10-29 11:31:54.424   930  5058 I GenerationRegistry:
+mBackingStore.isClosed() : false
+  10-29 11:31:54.429 11233 11233 W ContextImpl: Calling a method in  
+the system process without a qualified user:
+android.app.ContextImpl.startService:1886
+android.content.ContextWrapper.startService:793 com.samsung.android. 
+sm.security.model.trigger.SecurityBridgeProvider.call:372
+android.content.ContentProvider.call:2576
+android.content.ContentProvider$Transport.call:526
+> 10-29 11:31:54.437   930  1023 D PowerManagerService: [api]        
+release WakeLock SCREEN_BRIGHT_WAKE_LOCK        'WindowManager'      
+ON_AFTER_RELEASE ACQ=-4s70ms (uid=1000 pid=930 ws=WorkSource{10059}  
+displayId=-1)
+  10-29 11:31:54.438   930  1023 D EdgeLightingManager:
+hideForWakeLock packageName=android
+  10-29 11:31:54.438   930  1023 D EdgeLightingManager:
+hideForWakeLock is no more used
+> 10-29 11:31:54.438   930  1023 D PowerManagerService: [api]        
+applyWakeLockFlagsOnReleaseLocked : userActivityNoUpdateLocked is    
+called : SCREEN_BRIGHT_WAKE_LOCK        'WindowManager'
+ON_AFTER_RELEASE (uid=1000 pid=930 ws=WorkSource{10059}
+displayId=-1)
+  10-29 11:31:54.459 11233 11233 W ContextImpl: Calling a method in  
+the system process without a qualified user:
+android.app.ContextImpl.startService:1886
+android.content.ContextWrapper.startService:793 com.samsung.android. 
+sm.security.model.trigger.SecurityBridgeProvider.call:372
+android.content.ContentProvider.call:2576
+android.content.ContentProvider$Transport.call:526
+  10-29 11:31:54.487   930  3202 I ActivityManager: Killing
+8740:com.zing.zalo/u0a453 (adj 999): empty #31
+
+
+PS D:\Mobile\spy4>
+
+
+
+PS D:\Mobile\spy4> adb shell cat /vendor/etc/audio_policy_configuration.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<audioPolicyConfiguration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+
+    <globalConfiguration speaker_drc_enabled="true"/>
+
+    <modules>
+        <module name="primary" halVersion="3.0">
+            <attachedDevices>
+                <item>Earpiece</item>
+                <item>Speaker</item>
+                <item>Built-In Mic</item>
+                <item>Built-In Back Mic</item>
+                <item>Voice Call Mic</item>
+            </attachedDevices>
+
+            <defaultOutputDevice>Speaker</defaultOutputDevice>       
+
+            <mixPorts>
+                <mixPort name="primary-out" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="deep-buffer" role="source" flags="AUDIO_OUTPUT_FLAG_DEEP_BUFFER">
+                    <profile name="" format="AUDIO_FORMAT_PCM_8_24_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="fast" role="source" flags="AUDIO_OUTPUT_FLAG_FAST">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="primary-in" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </mixPort>
+            </mixPorts>
+            <devicePorts>
+                <!-- Output devices declaration, i.e. Sink DEVICE PORT -->
+                <devicePort tagName="Earpiece" role="sink" type="AUDIO_DEVICE_OUT_EARPIECE">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_MONO"/>
+                </devicePort>
+                <devicePort tagName="Speaker" role="sink" type="AUDIO_DEVICE_OUT_SPEAKER">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Wired Headset" role="sink" type="AUDIO_DEVICE_OUT_WIRED_HEADSET">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Wired Headphone" role="sink" type="AUDIO_DEVICE_OUT_WIRED_HEADPHONE">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Bt Sco All" role="sink" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET">
+                   <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" 
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="Aux Device Out" role="sink" type="AUDIO_DEVICE_OUT_AUX_DIGITAL">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100,48000,64000,88200,96000,128000,176400,192000"
+                             channelMasks="AUDIO_CHANNEL_OUT_MONO,AUDIO_CHANNEL_OUT_STEREO,AUDIO_CHANNEL_OUT_2POINT1,AUDIO_CHANNEL_OUT_QUAD,AUDIO_CHANNEL_OUT_PENTA,AUDIO_CHANNEL_OUT_5POINT1,AUDIO_CHANNEL_OUT_6POINT1,AUDIO_CHANNEL_OUT_7POINT1"/>
+                </devicePort>
+                <!-- Input devices declaration, i.e. source DEVICE PORT -->
+                <devicePort tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Built-In Back Mic" type="AUDIO_DEVICE_IN_BACK_MIC" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Bt Sco Headset Mic" type="AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Aux Device In" type="AUDIO_DEVICE_IN_AUX_DIGITAL" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="Voice Call Mic" type="AUDIO_DEVICE_IN_VOICE_CALL" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+                <devicePort tagName="FM Mic" type="AUDIO_DEVICE_IN_FM_TUNER" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_FRONT_BACK"/>
+                </devicePort>
+            </devicePorts>
+            <!-- route declaration, i.e. list all available sources for a given sink -->
+            <routes>
+                <route type="mix" sink="Earpiece"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Speaker"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Wired Headset"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Wired Headphone"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="Bt Sco All"
+                       sources="primary-out,deep-buffer,fast"/>      
+                <route type="mix" sink="primary-in"
+                       sources="Built-In Mic,Built-In Back Mic,Wired Headset Mic,Bt Sco Headset Mic,Aux Device In,Voice Call Mic,FM Mic"/>
+            </routes>
+
+        </module>
+
+        <!-- A2dp Audio HAL -->
+        <xi:include href="a2dp_audio_policy_configuration.xml"/>     
+
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/> 
+
+    </modules>
+    <!-- End of Modules section -->
+
+    <!-- Volume section -->
+
+    <xi:include href="audio_policy_volumes.xml"/>
+    <xi:include href="default_volume_tables.xml"/>
+
+    <!-- End of Volume section -->
+
+</audioPolicyConfiguration>
